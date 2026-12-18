@@ -1503,7 +1503,17 @@ AddEventHandler("playerConnecting", function(playerName, setKickReason, deferral
     if FIREAC.Connection and FIREAC.Connection.AntiVPN and not localEndpoint then
         showStatus(3, 4, "Checking network reputation", "VPN/proxy scan", 1, "Accent")
         local finished = false
-        PerformHttpRequest("http://ip-api.com/json/" .. endpoint .. "?fields=status,message,proxy,hosting,isp,country,city", function(statusCode, body)
+        local provider = tostring(fireacConnectionConfig("VPNProvider", "ip-api") or "ip-api"):lower()
+        local url = "http://ip-api.com/json/" .. endpoint .. "?fields=status,message,proxy,hosting,isp,country,city"
+        local headers = {}
+        if provider == "vpndetection" then
+            url = "https://api.vpndetection.io/" .. endpoint
+            local key = tostring(fireacConnectionConfig("VPNDetectionKey", "") or "")
+            if key ~= "" then
+                headers["Authorization"] = "Bearer " .. key
+            end
+        end
+        PerformHttpRequest(url, function(statusCode, body)
             if finished then return end
             finished = true
             if statusCode ~= 200 or not body or body == "" then
@@ -1512,15 +1522,24 @@ AddEventHandler("playerConnecting", function(playerName, setKickReason, deferral
                 return
             end
             local ok, data = pcall(json.decode, body)
-            if not ok or type(data) ~= "table" or data.status == "fail" then
+            if not ok or type(data) ~= "table" or data.status == "fail" or (provider == "vpndetection" and data.ip == nil) then
                 print("^3[FIREAC]^0 Invalid VPN lookup response; allowing player fail-open.")
                 allow("VPN lookup invalid")
                 return
             end
-            if data.proxy == true or data.hosting == true then
-                local isp = fireacText(data.isp, "Unknown", 80)
-                local country = fireacText(data.country, "Unknown", 60)
-                local city = fireacText(data.city, "Unknown", 60)
+            local blocked, ispName, countryName, cityName = data.proxy == true or data.hosting == true, data.isp, data.country, data.city
+            if provider == "vpndetection" then
+                -- A flag the key's plan doesn't answer is absent, so it never blocks.
+                blocked = data.is_vpn == true or data.is_tor == true or data.is_hosting == true
+                    or data.is_resproxy == true or data.is_dcproxy == true or data.is_pubproxy == true
+                ispName = type(data.asn) == "table" and data.asn.name or nil
+                countryName = type(data.location) == "table" and data.location.country_name or nil
+                cityName = type(data.location) == "table" and data.location.city or nil
+            end
+            if blocked then
+                local isp = fireacText(ispName, "Unknown", 80)
+                local country = fireacText(countryName, "Unknown", 60)
+                local city = fireacText(cityName, "Unknown", 60)
                 print(("^%sFIREAC^0: ^1Player ^3%s ^3Try For Join ^0| ^3VPN/Hosting ^3 ISP: %s / Country: %s / City: %s^0"):format(COLORS, name, isp, country, city))
                 pcall(FIREAC_SENDLOG, src, FIREAC.Webhooks and FIREAC.Webhooks.Connect or "", "VPN")
                 showStatus(4, 4, "Connection blocked", "VPN/proxy is not allowed", 1, "Attention", true)
@@ -1529,7 +1548,7 @@ AddEventHandler("playerConnecting", function(playerName, setKickReason, deferral
                 return
             end
             allow("Network reputation passed")
-        end, "GET")
+        end, "GET", "", headers)
 
         CreateThread(function()
             Wait(8000)
