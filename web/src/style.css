@@ -1,0 +1,35 @@
+/* WaterAC by AmirALiZzZ (github.com/AmirALiZzZ) | based on FIREAC (c) Amirreza Jaberi | AGPL-3.0 */
+*{box-sizing:border-box;margin:0;border-radius:0}
+body{font-family:Bahnschrift,'Segoe UI',sans-serif;color:#e6f6ff;height:100vh;display:grid;place-items:center;background:transparent}
+main{width:min(1100px,94vw);height:min(680px,90vh);display:grid;grid-template-columns:210px 1fr;background:#041b33;border:2px solid #1596e6}
+nav{background:#062a4f;display:flex;flex-direction:column;overflow:auto}
+h1{display:flex;gap:10px;align-items:center;padding:18px;font-size:22px}
+h1 img{height:34px}
+h2{font-size:20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:2px solid #0d4a80}
+section{display:flex;flex-direction:column;min-height:0}
+.body{padding:20px;overflow:auto}
+button,input{font:inherit;color:inherit;padding:11px 14px;border:1px solid #1565a8;background:#08335e}
+button{cursor:pointer}
+button:hover,button.on{background:#1178c9}
+button:focus-visible,input:focus-visible{outline:2px solid #7fe0ff}
+button:disabled{opacity:.4;cursor:default}
+nav button{border:0;background:none;text-align:left;border-left:4px solid transparent}
+nav button.on{border-left-color:#7fe0ff;background:#0b4a85}
+input{width:100%;margin-bottom:12px;background:#03111f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.bar{display:flex;gap:10px;align-items:center}
+.bar>button{margin-bottom:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.split h2{margin-bottom:12px}
+.row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;text-align:left}
+div.row{padding:10px 14px;background:#072b4f}
+small{display:block;color:#8fc4e6}
+.toggle{display:flex;justify-content:space-between;text-align:left}
+.toggle b{color:#7a9bb5}
+.toggle.on b{color:#fff}
+.stat{padding:18px;border-bottom:3px solid #1596e6;background:#072b4f}
+.stat b{display:block;font-size:32px}
+.danger{border-color:#d9534f}
+.coords{margin-top:14px;user-select:all}
+p{color:#8fc4e6;padding:10px 0}
