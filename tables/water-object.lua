@@ -1,3 +1,4 @@
+-- WaterAC by AmirALiZzZ (github.com/AmirALiZzZ) | based on FIREAC (c) Amirreza Jaberi | AGPL-3.0
 Objects = {
     'prop_cs_dildo_01',
     'prop_speaker_05',

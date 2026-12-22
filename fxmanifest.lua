@@ -1,13 +1,10 @@
--- FIREAC (https://github.com/AmirrezaJaberi/FIREAC)
--- Copyright 2022-2026 by Amirreza Jaberi (https://github.com/AmirrezaJaberi)
--- Licensed under the GNU Affero General Public License v3.0
-
+-- WaterAC by AmirALiZzZ (github.com/AmirALiZzZ) | based on FIREAC (c) Amirreza Jaberi | AGPL-3.0
 fx_version 'cerulean'
 game 'gta5'
 
 author 'Amirreza Jaberi'
-description 'FIREAC hardened anti-cheat and admin UI'
-version '7.2.18'
+description 'WATERAC hardened anti-cheat and admin UI'
+version '8.0.0'
 
 ui_page 'ui/index.html'
 
@@ -20,35 +17,38 @@ files {
 
 shared_scripts {
     'tables/*.lua',
-    'configs/fire-config.lua'
+    'configs/water-config.lua',
+    'configs/water-shield-config.lua'
 }
 
 client_scripts {
-    'src/fire-client.lua',
-    'src/fire-menu.lua'
+    'src/water-client.lua',
+    'src/water-menu.lua',
+    'src/water-shield-client.lua'
 }
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
-    'configs/fire-webhook.lua',
-    'src/fire-server.lua'
+    'configs/water-webhook.lua',
+    'src/water-server.lua',
+    'src/water-shield-server.lua'
 }
 
 exports {
-    'FIREAC_CHANGE_TEMP_WHITELIST',
-    'FIREAC_CHANGE_TEMP_WHHITELIST',
-    'FIREAC_CHECK_TEMP_WHITELIST',
-    'FIREAC_ACTION'
+    'WATERAC_CHANGE_TEMP_WHITELIST',
+    'WATERAC_CHANGE_TEMP_WHHITELIST',
+    'WATERAC_CHECK_TEMP_WHITELIST',
+    'WATERAC_ACTION'
 }
 
 server_exports {
-    'FIREAC_CHANGE_TEMP_WHITELIST',
-    'FIREAC_CHANGE_TEMP_WHHITELIST',
-    'FIREAC_CHECK_TEMP_WHITELIST',
-    'FIREAC_ACTION',
-    'FIREAC_BAN_PLAYER',
+    'WATERAC_CHANGE_TEMP_WHITELIST',
+    'WATERAC_CHANGE_TEMP_WHHITELIST',
+    'WATERAC_CHECK_TEMP_WHITELIST',
+    'WATERAC_ACTION',
+    'WATERAC_BAN_PLAYER',
     'BanPlayer',
-    'FIREAC_UNBAN_PLAYER',
+    'WATERAC_UNBAN_PLAYER',
     'UnbanPlayer'
 }
 

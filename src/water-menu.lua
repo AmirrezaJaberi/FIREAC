@@ -1,7 +1,4 @@
--- FIREAC (https://github.com/AmirrezaJaberi/FIREAC)
--- Copyright 2022-2026 by Amirreza Jaberi (https://github.com/AmirrezaJaberi)
--- Licensed under the GNU Affero General Public License v3.0
-
+-- WaterAC by AmirALiZzZ (github.com/AmirALiZzZ) | based on FIREAC (c) Amirreza Jaberi | AGPL-3.0
 local isAdmin = false
 local pendingAdminMenuOpen = false
 local playerLocations = { coords = nil, heading = nil }
@@ -34,19 +31,19 @@ end
 local function grantAdminGrace(duration)
     if not isAdmin then return false end
     duration = math.max(1000, math.min(tonumber(duration) or 15000, 600000))
-    TriggerServerEvent("FIREAC:adminState", true, duration)
-    TriggerEvent("FIREAC:clientGrace", duration)
+    TriggerServerEvent("WATERAC:adminState", true, duration)
+    TriggerEvent("WATERAC:clientGrace", duration)
     return true
 end
 
 local function refreshPersistentAdminState()
     if not isAdmin then return false end
     if hasPersistentAdminMode() then
-        TriggerServerEvent("FIREAC:adminState", true, 90000)
-        TriggerEvent("FIREAC:clientGrace", 90000)
+        TriggerServerEvent("WATERAC:adminState", true, 90000)
+        TriggerEvent("WATERAC:clientGrace", 90000)
     else
-        TriggerServerEvent("FIREAC:adminState", false, 0)
-        TriggerEvent("FIREAC:clientGrace", 5000)
+        TriggerServerEvent("WATERAC:adminState", false, 0)
+        TriggerEvent("WATERAC:clientGrace", 5000)
     end
     return true
 end
@@ -60,8 +57,8 @@ CreateThread(function()
     end
 end)
 
-RegisterNetEvent("FIREAC:allowToOpen")
-AddEventHandler("FIREAC:allowToOpen", function(allowed)
+RegisterNetEvent("WATERAC:allowToOpen")
+AddEventHandler("WATERAC:allowToOpen", function(allowed)
     isAdmin = allowed == true
 
     if isAdmin then
@@ -88,52 +85,52 @@ AddEventHandler("FIREAC:allowToOpen", function(allowed)
     SendNUIMessage({ action = "forceClose" })
 end)
 
-RegisterNetEvent("FIREAC:sendAllPlayerData")
-AddEventHandler("FIREAC:sendAllPlayerData", function(playerList)
+RegisterNetEvent("WATERAC:sendAllPlayerData")
+AddEventHandler("WATERAC:sendAllPlayerData", function(playerList)
     if not isAdmin then return end
     updatePlayerList(playerList)
 end)
 
-RegisterNetEvent("FIREAC:openPlayerData")
-AddEventHandler("FIREAC:openPlayerData", function(data)
+RegisterNetEvent("WATERAC:openPlayerData")
+AddEventHandler("WATERAC:openPlayerData", function(data)
     if not isAdmin then return end
     openPlayerAction(data)
 end)
 
-RegisterNetEvent("FIREAC:spectatePlayer")
-AddEventHandler("FIREAC:spectatePlayer", function(target, coords)
+RegisterNetEvent("WATERAC:spectatePlayer")
+AddEventHandler("WATERAC:spectatePlayer", function(target, coords)
     if not isAdmin then return end
     if target and coords then
         spectatePlayer(target, coords)
     end
 end)
 
-RegisterNetEvent("FIREAC:updateBanListData")
-AddEventHandler("FIREAC:updateBanListData", function(banList, meta)
+RegisterNetEvent("WATERAC:updateBanListData")
+AddEventHandler("WATERAC:updateBanListData", function(banList, meta)
     if not isAdmin then return end
     updateBanListData(banList, meta)
 end)
 
-RegisterNetEvent("FIREAC:updateAdminData")
-AddEventHandler("FIREAC:updateAdminData", function(adminList, meta)
+RegisterNetEvent("WATERAC:updateAdminData")
+AddEventHandler("WATERAC:updateAdminData", function(adminList, meta)
     if not isAdmin then return end
     updateAdminData(adminList, meta)
 end)
 
-RegisterNetEvent("FIREAC:updateUnbanAccess")
-AddEventHandler("FIREAC:updateUnbanAccess", function(unbanList, meta)
+RegisterNetEvent("WATERAC:updateUnbanAccess")
+AddEventHandler("WATERAC:updateUnbanAccess", function(unbanList, meta)
     if not isAdmin then return end
     updateUnbanAccess(unbanList, meta)
 end)
 
-RegisterNetEvent("FIREAC:updateWhiteList")
-AddEventHandler("FIREAC:updateWhiteList", function(whiteList, meta)
+RegisterNetEvent("WATERAC:updateWhiteList")
+AddEventHandler("WATERAC:updateWhiteList", function(whiteList, meta)
     if not isAdmin then return end
     updateWhiteList(whiteList, meta)
 end)
 
-RegisterNetEvent("FIREAC:updateAccessOnlinePlayers")
-AddEventHandler("FIREAC:updateAccessOnlinePlayers", function(scope, players)
+RegisterNetEvent("WATERAC:updateAccessOnlinePlayers")
+AddEventHandler("WATERAC:updateAccessOnlinePlayers", function(scope, players)
     if not isAdmin then return end
     SendNUIMessage({
         action = "updateAccessPlayers",
@@ -142,8 +139,8 @@ AddEventHandler("FIREAC:updateAccessOnlinePlayers", function(scope, players)
     })
 end)
 
-RegisterNetEvent("FIREAC:updateDashboardStats")
-AddEventHandler("FIREAC:updateDashboardStats", function(stats)
+RegisterNetEvent("WATERAC:updateDashboardStats")
+AddEventHandler("WATERAC:updateDashboardStats", function(stats)
     if not isAdmin then return end
     SendNUIMessage({
         action = "updateDashboardStats",
@@ -152,7 +149,7 @@ AddEventHandler("FIREAC:updateDashboardStats", function(stats)
 end)
 
 local function requestAdminMenuOpen()
-    if FIREAC.AdminMenu.Enable ~= true then return end
+    if WATERAC.AdminMenu.Enable ~= true then return end
     if IsPauseMenuActive() or IsNuiFocused() then return end
 
     if isAdmin then
@@ -162,28 +159,28 @@ local function requestAdminMenuOpen()
     end
 
     pendingAdminMenuOpen = true
-    TriggerServerEvent("FIREAC:checkIsAdmin")
+    TriggerServerEvent("WATERAC:checkIsAdmin")
 
     SetTimeout(1500, function()
         pendingAdminMenuOpen = false
     end)
 end
 
-RegisterCommand("+fireac_admin_menu", function()
+RegisterCommand("+waterac_admin_menu", function()
     requestAdminMenuOpen()
 end, false)
 
-RegisterCommand("-fireac_admin_menu", function() end, false)
+RegisterCommand("-waterac_admin_menu", function() end, false)
 
-RegisterCommand("fireacmenu", function()
+RegisterCommand("wateracmenu", function()
     requestAdminMenuOpen()
 end, false)
 
-RegisterCommand("fireac", function()
+RegisterCommand("waterac", function()
     requestAdminMenuOpen()
 end, false)
 
-RegisterKeyMapping("+fireac_admin_menu", "FIREAC - Open admin menu", "keyboard", tostring(FIREAC.AdminMenu.Key or "F9"))
+RegisterKeyMapping("+waterac_admin_menu", "WATERAC - Open admin menu", "keyboard", tostring(WATERAC.AdminMenu.Key or "F9"))
 
 local function requireAdmin(cb)
     if isAdmin then return true end
@@ -230,7 +227,7 @@ RegisterNUICallback("heal", function(data, cb)
     if not grantAdminGrace(10000) then cb("forbidden") return end
     local playerPed = PlayerPedId()
     SetEntityHealth(playerPed, GetPedMaxHealth(playerPed))
-    SetPedArmour(playerPed, math.min(GetPedArmour(playerPed), tonumber(FIREAC.MaxArmor) or 100))
+    SetPedArmour(playerPed, math.min(GetPedArmour(playerPed), tonumber(WATERAC.MaxArmor) or 100))
     cb("ok")
 end)
 
@@ -284,19 +281,19 @@ end)
 
 RegisterNUICallback("getDashboardStats", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:getDashboardStats")
+    TriggerServerEvent("WATERAC:getDashboardStats")
     cb("ok")
 end)
 
 RegisterNUICallback("getAllPlayersData", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:getAllPlayerData")
+    TriggerServerEvent("WATERAC:getAllPlayerData")
     cb("ok")
 end)
 
 RegisterNUICallback("getPlayerData", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:getPlayerData", tonumber(data and data.playerId))
+    TriggerServerEvent("WATERAC:getPlayerData", tonumber(data and data.playerId))
     cb("ok")
 end)
 
@@ -307,76 +304,76 @@ RegisterNUICallback("spectate", function(data, cb)
     else
         adminModes.spectate = true
         refreshPersistentAdminState()
-        TriggerServerEvent('FIREAC:requestSpectate', tonumber(data and data.playerId))
+        TriggerServerEvent('WATERAC:requestSpectate', tonumber(data and data.playerId))
     end
     cb("ok")
 end)
 
 RegisterNUICallback("ban", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:banPlayerByAdmin", tonumber(data and data.playerId), tostring(data and data.reason or "Banned by FIREAC admin menu"))
+    TriggerServerEvent("WATERAC:banPlayerByAdmin", tonumber(data and data.playerId), tostring(data and data.reason or "Banned by WATERAC admin menu"))
     cb("ok")
 end)
 
 RegisterNUICallback("gotoPlayer", function(data, cb)
     if not grantAdminGrace(90000) then cb("forbidden") return end
-    TriggerServerEvent("FIREAC:TeleportToPlayer", tonumber(data and data.playerId))
+    TriggerServerEvent("WATERAC:TeleportToPlayer", tonumber(data and data.playerId))
     cb("ok")
 end)
 
 RegisterNUICallback("bringPlayer", function(data, cb)
     if not grantAdminGrace(120000) then cb("forbidden") return end
-    TriggerServerEvent("FIREAC:BringPlayerToAdmin", tonumber(data and data.playerId))
+    TriggerServerEvent("WATERAC:BringPlayerToAdmin", tonumber(data and data.playerId))
     cb("ok")
 end)
 
 RegisterNUICallback("kickPlayer", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:KickPlayerByAdmin", tonumber(data and data.playerId), tostring(data and data.reason or "Kicked by admin menu"))
+    TriggerServerEvent("WATERAC:KickPlayerByAdmin", tonumber(data and data.playerId), tostring(data and data.reason or "Kicked by admin menu"))
     cb("ok")
 end)
 
 RegisterNUICallback("addToAdmin", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:addPlayerAsAdmin", tonumber(data and data.playerId))
+    TriggerServerEvent("WATERAC:addPlayerAsAdmin", tonumber(data and data.playerId))
     cb("ok")
 end)
 
 RegisterNUICallback("addToWhiteList", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:addPlayerAsWhiteList", tonumber(data and data.playerId))
+    TriggerServerEvent("WATERAC:addPlayerAsWhiteList", tonumber(data and data.playerId))
     cb("ok")
 end)
 
 RegisterNUICallback("addToUnban", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:addPlayerUnbanAccess", tonumber(data and data.playerId))
+    TriggerServerEvent("WATERAC:addPlayerUnbanAccess", tonumber(data and data.playerId))
     cb("ok")
 end)
 
 RegisterNUICallback("delete_vehicles", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:deleteEntitys", "vehicles")
+    TriggerServerEvent("WATERAC:deleteEntitys", "vehicles")
     cb("ok")
 end)
 
 RegisterNUICallback("delete_objects", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:deleteEntitys", "props")
+    TriggerServerEvent("WATERAC:deleteEntitys", "props")
     cb("ok")
 end)
 
 RegisterNUICallback("delete_peds", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:deleteEntitys", "peds")
+    TriggerServerEvent("WATERAC:deleteEntitys", "peds")
     cb("ok")
 end)
 
 RegisterNUICallback("delete_all_entity", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:deleteEntitys", "vehicles")
-    TriggerServerEvent("FIREAC:deleteEntitys", "props")
-    TriggerServerEvent("FIREAC:deleteEntitys", "peds")
+    TriggerServerEvent("WATERAC:deleteEntitys", "vehicles")
+    TriggerServerEvent("WATERAC:deleteEntitys", "props")
+    TriggerServerEvent("WATERAC:deleteEntitys", "peds")
     cb("ok")
 end)
 
@@ -417,13 +414,13 @@ end)
 
 RegisterNUICallback("spawnVehicleForSelf", function(data, cb)
     if not grantAdminGrace(45000) then cb("forbidden") return end
-    TriggerServerEvent("FIREAC:spawnVehicle", data)
+    TriggerServerEvent("WATERAC:spawnVehicle", data)
     cb("ok")
 end)
 
 RegisterNUICallback("spawnVehicleOthers", function(data, cb)
     if not grantAdminGrace(45000) then cb("forbidden") return end
-    TriggerServerEvent("FIREAC:spawnVehicle", data)
+    TriggerServerEvent("WATERAC:spawnVehicle", data)
     cb("ok")
 end)
 
@@ -490,43 +487,43 @@ end)
 
 RegisterNUICallback("getBanListData", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:getBanListData", data or {})
+    TriggerServerEvent("WATERAC:getBanListData", data or {})
     cb("ok")
 end)
 
 RegisterNUICallback("unbanSelectedPlayer", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:unbanSelectedPlayer", tonumber(data and data.banID))
+    TriggerServerEvent("WATERAC:unbanSelectedPlayer", tonumber(data and data.banID))
     cb("ok")
 end)
 
 RegisterNUICallback("getAdminListData", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:getAdminListData", data or {})
+    TriggerServerEvent("WATERAC:getAdminListData", data or {})
     cb("ok")
 end)
 
 RegisterNUICallback("removeSelectedAdmin", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:removeSelectedAdmin", tonumber(data and data.id))
+    TriggerServerEvent("WATERAC:removeSelectedAdmin", tonumber(data and data.id))
     cb("ok")
 end)
 
 RegisterNUICallback("getUnbanAccessData", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:getUnbanAccessData", data or {})
+    TriggerServerEvent("WATERAC:getUnbanAccessData", data or {})
     cb("ok")
 end)
 
 RegisterNUICallback("removeUnbanAccess", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:removeUnbanAccess", tonumber(data and data.id))
+    TriggerServerEvent("WATERAC:removeUnbanAccess", tonumber(data and data.id))
     cb("ok")
 end)
 
 RegisterNUICallback("getWhitelistData", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:getWhitelistData", data or {})
+    TriggerServerEvent("WATERAC:getWhitelistData", data or {})
     cb("ok")
 end)
 
@@ -534,20 +531,20 @@ RegisterNUICallback("getAccessOnlinePlayers", function(data, cb)
     if not requireAdmin(cb) then return end
     local scope = tostring(data and data.scope or "")
     if scope == "admins" or scope == "whitelist" then
-        TriggerServerEvent("FIREAC:getAccessOnlinePlayers", scope)
+        TriggerServerEvent("WATERAC:getAccessOnlinePlayers", scope)
     end
     cb("ok")
 end)
 
 RegisterNUICallback("removeWhitelistUser", function(data, cb)
     if not requireAdmin(cb) then return end
-    TriggerServerEvent("FIREAC:removeWhitelistUser", tonumber(data and data.id))
+    TriggerServerEvent("WATERAC:removeWhitelistUser", tonumber(data and data.id))
     cb("ok")
 end)
 
 function openAdminMenu()
     if not isAdmin then return end
-    TriggerServerEvent("FIREAC:checkIsAdmin")
+    TriggerServerEvent("WATERAC:checkIsAdmin")
     SendNUIMessage({
         action = "openUI",
     })
@@ -773,7 +770,7 @@ end
 
 Citizen.CreateThread(function()
     while not NetworkIsPlayerActive(PlayerId()) do Wait(500) end
-    TriggerServerEvent("FIREAC:checkIsAdmin")
+    TriggerServerEvent("WATERAC:checkIsAdmin")
 end)
 
 AddEventHandler("onClientResourceStop", function(resourceName)

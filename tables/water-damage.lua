@@ -1,3 +1,4 @@
+-- WaterAC by AmirALiZzZ (github.com/AmirALiZzZ) | based on FIREAC (c) Amirreza Jaberi | AGPL-3.0
 DAMAGE = {
     [-1357824103] = { DAMAGE = 34, NAME = "AdvancedRifle" },
     [453432689]   = { DAMAGE = 26, NAME = "Pistol" },
