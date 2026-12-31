@@ -35,6 +35,8 @@ FIREAC.ScreenShot               = {
 FIREAC.Connection               = {
     AntiBlackListName = true,
     AntiVPN           = false,
+    VPNProvider       = "ip-api", -- "ip-api" or "vpndetection"
+    VPNDetectionKey   = "",       -- for "vpndetection": a free key from vpndetection.io answers the VPN and Tor flags
     HideIP            = true,
 
     UseDeferrals      = true,
